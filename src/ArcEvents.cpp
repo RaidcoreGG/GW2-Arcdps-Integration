@@ -58,7 +58,7 @@ namespace ArcEv
 			revision
 		};
 
-		G::APIDefs->Events.Raise(channel, &evCbtData);
+		G::APIDefs->Events_Raise(channel, &evCbtData);
 
 		Ext::AgentUpdate(&evCbtData);
 	}

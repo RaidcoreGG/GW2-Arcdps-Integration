@@ -27,27 +27,27 @@ namespace UE
 			aAmtUpdatedUsers
 		};
 
-		G::APIDefs->Events.Raise("EV_UNOFFICIAL_EXTRAS_SQUAD_UPDATE", &sqUpdate);
+		G::APIDefs->Events_Raise("EV_UNOFFICIAL_EXTRAS_SQUAD_UPDATE", &sqUpdate);
 	}
 
 	void OnLanguageChanged(Language aLanguage)
 	{
 		if (!G::APIDefs) { return; }
 
-		G::APIDefs->Events.Raise("EV_UNOFFICIAL_EXTRAS_LANGUAGE_CHANGED", &aLanguage);
+		G::APIDefs->Events_Raise("EV_UNOFFICIAL_EXTRAS_LANGUAGE_CHANGED", &aLanguage);
 	}
 
 	void OnKeyBindChanged(KeyBinds::KeyBindChanged aKeyBindChange)
 	{
 		if (!G::APIDefs) { return; }
 
-		G::APIDefs->Events.Raise("EV_UNOFFICIAL_EXTRAS_KEYBIND_CHANGED", &aKeyBindChange);
+		G::APIDefs->Events_Raise("EV_UNOFFICIAL_EXTRAS_KEYBIND_CHANGED", &aKeyBindChange);
 	}
 
 	void OnChatMessage(const ChatMessageInfo* aChatMessage)
 	{
 		if (!G::APIDefs) { return; }
 
-		G::APIDefs->Events.Raise("EV_UNOFFICIAL_EXTRAS_CHAT_MESSAGE", (void*)aChatMessage);
+		G::APIDefs->Events_Raise("EV_UNOFFICIAL_EXTRAS_CHAT_MESSAGE", (void*)aChatMessage);
 	}
 }

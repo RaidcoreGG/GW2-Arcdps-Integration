@@ -34,7 +34,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReser
     return TRUE;
 }
 
-extern "C" __declspec(dllexport) AddonDefinition* GetAddonDef()
+extern "C" __declspec(dllexport) AddonDefinition_t* GetAddonDef()
 {
 	G::AddonDef.Signature        = -19392669;
 	G::AddonDef.APIVersion       = NEXUS_API_VERSION;
@@ -47,14 +47,14 @@ extern "C" __declspec(dllexport) AddonDefinition* GetAddonDef()
 	G::AddonDef.Description      = "Raises Nexus Events from ArcDPS combat API callbacks.";
 	G::AddonDef.Load             = AddonLoad;
 	G::AddonDef.Unload           = AddonUnload;
-	G::AddonDef.Flags            = EAddonFlags_DisableHotloading;
+	G::AddonDef.Flags            = AF_DisableHotloading;
 
 	return &G::AddonDef;
 }
 
 void LoadArcDPSSettings()
 {
-	const auto arcIniPath = std::filesystem::path(G::APIDefs->Paths.GetAddonDirectory("arcdps")) / "arcdps.ini";
+	const auto arcIniPath = std::filesystem::path(G::APIDefs->Paths_GetAddonDirectory("arcdps")) / "arcdps.ini";
 
 	G::ArcOptions.global_mod1 = static_cast<unsigned short>(GetPrivateProfileIntA("keys", "global_mod1", VK_SHIFT, arcIniPath.string().c_str()));
 	G::ArcOptions.global_mod2 = static_cast<unsigned short>(GetPrivateProfileIntA("keys", "global_mod2", VK_MENU, arcIniPath.string().c_str()));
@@ -66,24 +66,24 @@ bool IsLegalModifier(unsigned int vk)
 	return vk == VK_MENU || vk == VK_CONTROL || vk == VK_SHIFT || vk == 0;
 }
 
-Keybind GetArcDPSKeybind()
+Keybind_t GetArcDPSKeybind()
 {
 	if (G::ArcOptions.global_options && IsLegalModifier(G::ArcOptions.global_options))
 	{
-		G::APIDefs->Log(ELogLevel_WARNING, ADDON_NAME, "ArcDPS configured to use unsupported toggle options key");
+		G::APIDefs->Log(LOGL_WARNING, ADDON_NAME, "ArcDPS configured to use unsupported toggle options key");
 		return {};
 	}
 	if (!IsLegalModifier(G::ArcOptions.global_mod1))
 	{
-		G::APIDefs->Log(ELogLevel_WARNING, ADDON_NAME, "ArcDPS configured to use unsupported global_mod1 key");
+		G::APIDefs->Log(LOGL_WARNING, ADDON_NAME, "ArcDPS configured to use unsupported global_mod1 key");
 		return {};
 	}
 	if (!IsLegalModifier(G::ArcOptions.global_mod2))
 	{
-		G::APIDefs->Log(ELogLevel_WARNING, ADDON_NAME, "ArcDPS configured to use unsupported global_mod2 key");
+		G::APIDefs->Log(LOGL_WARNING, ADDON_NAME, "ArcDPS configured to use unsupported global_mod2 key");
 		return {};
 	}
-	return Keybind{
+	return Keybind_t{
 		.Key = static_cast<unsigned short>(MapVirtualKeyA(G::ArcOptions.global_options, MAPVK_VK_TO_VSC)),
 		.Alt = G::ArcOptions.global_mod1 == VK_MENU || G::ArcOptions.global_mod2 == VK_MENU,
 		.Ctrl = G::ArcOptions.global_mod1 == VK_CONTROL || G::ArcOptions.global_mod2 == VK_CONTROL,
@@ -95,7 +95,7 @@ void ToggleArcDPSOptions(const char* aIdentifier, bool aIsRelease)
 {
 	if (aIsRelease) { return; }
 
-	G::APIDefs->Log(ELogLevel_DEBUG, ADDON_NAME, "ToggleArcDPSOptions invoked");
+	G::APIDefs->Log(LOGL_DEBUG, ADDON_NAME, "ToggleArcDPSOptions invoked");
 
 	std::vector<INPUT> inputs;
 	if (G::ArcOptions.global_mod1)
@@ -127,23 +127,23 @@ void ToggleArcDPSOptions(const char* aIdentifier, bool aIsRelease)
 	SendInput(static_cast<UINT>(inputs.size()), inputs.data(), sizeof(INPUT));
 }
 
-void AddonLoad(AddonAPI* aApi)
+void AddonLoad(AddonAPI_t* aApi)
 {
 	G::APIDefs = aApi;
 	LoadArcDPSSettings();
 
-	G::APIDefs->Events.Subscribe(EV_REQUEST_ACCOUNT_NAME,         Ext::OnAccountNameRequest);
-	G::APIDefs->Events.Subscribe(EV_REPLAY_ARCDPS_SELF_JOIN,      Ext::OnSelfRequest);
-	G::APIDefs->Events.Subscribe(EV_REPLAY_ARCDPS_SQUAD_JOIN,     Ext::OnSquadRequest);
-	G::APIDefs->Events.Subscribe(EV_REPLAY_ARCDPS_TARGET_CHANGED, Ext::OnTargetRequest);
+	G::APIDefs->Events_Subscribe(EV_REQUEST_ACCOUNT_NAME,         Ext::OnAccountNameRequest);
+	G::APIDefs->Events_Subscribe(EV_REPLAY_ARCDPS_SELF_JOIN,      Ext::OnSelfRequest);
+	G::APIDefs->Events_Subscribe(EV_REPLAY_ARCDPS_SQUAD_JOIN,     Ext::OnSquadRequest);
+	G::APIDefs->Events_Subscribe(EV_REPLAY_ARCDPS_TARGET_CHANGED, Ext::OnTargetRequest);
 }
 
 void AddonUnload()
 {
-	G::APIDefs->Events.Unsubscribe(EV_REQUEST_ACCOUNT_NAME,         Ext::OnAccountNameRequest);
-	G::APIDefs->Events.Unsubscribe(EV_REPLAY_ARCDPS_SELF_JOIN,      Ext::OnSelfRequest);
-	G::APIDefs->Events.Unsubscribe(EV_REPLAY_ARCDPS_SQUAD_JOIN,     Ext::OnSquadRequest);
-	G::APIDefs->Events.Unsubscribe(EV_REPLAY_ARCDPS_TARGET_CHANGED, Ext::OnTargetRequest);
+	G::APIDefs->Events_Unsubscribe(EV_REQUEST_ACCOUNT_NAME,         Ext::OnAccountNameRequest);
+	G::APIDefs->Events_Unsubscribe(EV_REPLAY_ARCDPS_SELF_JOIN,      Ext::OnSelfRequest);
+	G::APIDefs->Events_Unsubscribe(EV_REPLAY_ARCDPS_SQUAD_JOIN,     Ext::OnSquadRequest);
+	G::APIDefs->Events_Unsubscribe(EV_REPLAY_ARCDPS_TARGET_CHANGED, Ext::OnTargetRequest);
 }
 
 extern "C" __declspec(dllexport) void* get_init_addr(char* arcversion, void* imguictx, void* id3dptr, HANDLE arcdll, void* mallocfn, void* freefn, uint32_t d3dversion)
@@ -182,7 +182,7 @@ extern "C" __declspec(dllexport) void arcdps_unofficial_extras_subscriber_init(c
 		if (G::AccountName.empty())
 		{
 			G::AccountName = aApi->SelfAccountName;
-			G::APIDefs->Events.Raise(EV_ACCOUNT_NAME, (void*)G::AccountName.c_str());
+			G::APIDefs->Events_Raise(EV_ACCOUNT_NAME, (void*)G::AccountName.c_str());
 		}
 
 		aUEInfoPtr->InfoVersion             = 2;
@@ -197,7 +197,7 @@ extern "C" __declspec(dllexport) void arcdps_unofficial_extras_subscriber_init(c
 
 	if (G::APIDefs)
 	{
-		G::APIDefs->Log(ELogLevel_WARNING, ADDON_NAME, "Unofficial Extras API Version mismatch.");
+		G::APIDefs->Log(LOGL_WARNING, ADDON_NAME, "Unofficial Extras API Version mismatch.");
 	}
 	else
 	{

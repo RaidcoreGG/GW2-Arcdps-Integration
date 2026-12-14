@@ -51,7 +51,7 @@ namespace Ext
 			std::scoped_lock lck(s_Mutex);
 			s_LastTarget = evAgentUpdate;
 
-			G::APIDefs->Events.Raise(EV_ARCDPS_TARGET_CHANGED, &evAgentUpdate);
+			G::APIDefs->Events_Raise(EV_ARCDPS_TARGET_CHANGED, &evAgentUpdate);
 
 			return;
 		}
@@ -66,7 +66,7 @@ namespace Ext
 				evAgentUpdate.Self = 1;
 				s_Squad.clear();
 
-				G::APIDefs->Events.Raise(EV_ARCDPS_SELF_LEAVE, &evAgentUpdate);
+				G::APIDefs->Events_Raise(EV_ARCDPS_SELF_LEAVE, &evAgentUpdate);
 			}
 			else
 			{
@@ -79,7 +79,7 @@ namespace Ext
 						strcpy_s(evAgentUpdate.account, member.account);
 						strcpy_s(evAgentUpdate.character, member.character);
 
-						G::APIDefs->Events.Raise(EV_ARCDPS_SQUAD_LEAVE, &evAgentUpdate);
+						G::APIDefs->Events_Raise(EV_ARCDPS_SQUAD_LEAVE, &evAgentUpdate);
 
 						return true;
 					}
@@ -98,7 +98,7 @@ namespace Ext
 			std::scoped_lock lck(s_Mutex);
 			s_Squad.push_back(evAgentUpdate);
 
-			G::APIDefs->Events.Raise(EV_ARCDPS_SQUAD_JOIN, &evAgentUpdate);
+			G::APIDefs->Events_Raise(EV_ARCDPS_SQUAD_JOIN, &evAgentUpdate);
 
 			return;
 		}
@@ -107,12 +107,12 @@ namespace Ext
 			std::scoped_lock lck(s_Mutex);
 			s_Self = evAgentUpdate;
 
-			G::APIDefs->Events.Raise(EV_ARCDPS_SELF_JOIN, (void*)&s_Self);
+			G::APIDefs->Events_Raise(EV_ARCDPS_SELF_JOIN, (void*)&s_Self);
 
 			if (G::AccountName.empty())
 			{
 				G::AccountName = s_Self.account;
-				G::APIDefs->Events.Raise(EV_ACCOUNT_NAME, (void*)G::AccountName.c_str());
+				G::APIDefs->Events_Raise(EV_ACCOUNT_NAME, (void*)G::AccountName.c_str());
 			}
 		}
 	}
@@ -123,7 +123,7 @@ namespace Ext
 
 		std::thread([]()
 		{
-			G::APIDefs->Events.Raise(EV_ACCOUNT_NAME, (void*)G::AccountName.c_str());
+			G::APIDefs->Events_Raise(EV_ACCOUNT_NAME, (void*)G::AccountName.c_str());
 		}).detach();
 	}
 
@@ -135,7 +135,7 @@ namespace Ext
 
 		std::thread([]()
 		{
-			G::APIDefs->Events.Raise(EV_ARCDPS_SELF_JOIN, (void*)&s_Self);
+			G::APIDefs->Events_Raise(EV_ARCDPS_SELF_JOIN, (void*)&s_Self);
 		}).detach();
 	}
 
@@ -149,7 +149,7 @@ namespace Ext
 		{
 			for (EvAgentUpdate& member : s_Squad)
 			{
-				G::APIDefs->Events.Raise(EV_ARCDPS_SQUAD_JOIN, (void*)&member);
+				G::APIDefs->Events_Raise(EV_ARCDPS_SQUAD_JOIN, (void*)&member);
 			}
 		}).detach();
 	}
@@ -160,7 +160,7 @@ namespace Ext
 		if (s_LastTarget.id == NULL) return;
 		std::thread([]()
 		{
-			G::APIDefs->Events.Raise(EV_ARCDPS_TARGET_CHANGED, (void*)&s_LastTarget);
+			G::APIDefs->Events_Raise(EV_ARCDPS_TARGET_CHANGED, (void*)&s_LastTarget);
 		}).detach();
 	}
 }

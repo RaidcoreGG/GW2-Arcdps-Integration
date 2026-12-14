@@ -16,9 +16,9 @@
 
 BOOL APIENTRY DllMain(HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReserved);
 
-extern "C" __declspec(dllexport) AddonDefinition* GetAddonDef();
+extern "C" __declspec(dllexport) AddonDefinition_t* GetAddonDef();
 
-void AddonLoad(AddonAPI* aApi);
+void AddonLoad(AddonAPI_t* aApi);
 
 void AddonUnload();
 

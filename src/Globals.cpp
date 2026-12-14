@@ -10,8 +10,8 @@
 namespace G
 {
 	HMODULE         LibHandle  = nullptr;
-	AddonDefinition AddonDef   = {};
-	AddonAPI*       APIDefs    = nullptr;
+	AddonDefinition_t AddonDef   = {};
+	AddonAPI_t*       APIDefs    = nullptr;
 
 	ArcDPS::Exports ArcExports = {};
 	ArcDPS::Options ArcOptions = {};

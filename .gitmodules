@@ -1,6 +1,6 @@
 [submodule "src/nexus"]
 	path = src/nexus
-	url = https://github.com/RaidcoreGG/RCGG-lib-nexus-api
+	url = https://github.com/RaidcoreGG/Nexus-API
 [submodule "src/unofficial_extras"]
 	path = src/unofficial_extras
 	url = https://github.com/Krappa322/arcdps_unofficial_extras_releases
@@ -9,4 +9,4 @@
 	url = https://github.com/RaidcoreGG/RCGG-lib-arcdps-api
 [submodule "Scripts"]
 	path = Scripts
-	url = https://github.com/RaidcoreGG/RCGG-Scripts
+	url = https://github.com/RaidcoreGG/build-scripts

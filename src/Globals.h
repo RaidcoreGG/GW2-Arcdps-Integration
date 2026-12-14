@@ -25,8 +25,8 @@
 namespace G
 {
 	extern HMODULE LibHandle;
-	extern AddonDefinition AddonDef;
-	extern AddonAPI*       APIDefs;
+	extern AddonDefinition_t AddonDef;
+	extern AddonAPI_t*       APIDefs;
 
 	extern ArcDPS::Exports ArcExports;
 	extern ArcDPS::Options ArcOptions;
